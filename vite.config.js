@@ -1,7 +1,8 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/",
+  // GitHub Pages project sites are served from /<repository-name>/
+  base: "/space-hopperspace-hopper/",
   server: {
     host: "0.0.0.0",
     proxy: {
