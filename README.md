@@ -1,33 +1,43 @@
-# Space Hopper
+# Space Hopper — خرگوش فضایی
 
-A small browser platform game built with Phaser 3, JavaScript, and Vite.
+بازی پلتفرمر دوبعدی با Phaser 3 و JavaScript، سه مرحله، پرش دوبل، کریستال، دشمنان کارتونی، جان، جدول رکوردها و کنترل لمسی.
 
-## Run locally
+## اجرای محلی
+
+نیازمند Node.js 20+ و npm:
 
 ```bash
 npm install
+npm run server
+```
+
+در ترمینال دوم:
+
+```bash
 npm run dev
 ```
 
-Create a production frontend build:
+آدرس Vite را در مرورگر باز کنید (معمولاً http://localhost:5173).
+
+## ساخت و اجرای نسخه تولید
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-## Project structure
+## استقرار
 
-- `src/` — Phaser game client
-- `server/` — Express API prototype
-- `docs/` — deployment and ArvanCloud setup notes
+Dockerfile برای استقرار تک‌سرویسی با Express و فایل‌های build شده آماده شده است. پورت پیش‌فرض 3001 است و با متغیر `PORT` قابل تغییر است.
 
-## Deployment notes
+GitHub Pages فقط فرانت‌اند استاتیک را میزبانی می‌کند؛ Express API در Pages اجرا نمی‌شود. برای جدول رکوردها و ثبت امتیاز، backend باید جداگانه روی یک سرویس سازگار مستقر شود و آدرس API فرانت‌اند نیز متناسب با آن تنظیم شود.
 
-GitHub Pages can host the static frontend only. The Express API is not executed by GitHub Pages and must be deployed separately to a compatible backend platform. Configure the API endpoint for the deployed environment before enabling server-backed score submission or leaderboard features.
+## ArvanCloud
 
-The ArvanCloud MCP setup guide is in `docs/ARVANCLOUD_MCP_SETUP.md`. MCP is a development-agent integration; it is not the game's runtime API connection.
+راهنمای تنظیم MCP برای Claude Code، Codex و Cursor در [docs/ARVANCLOUD_MCP_SETUP.md](docs/ARVANCLOUD_MCP_SETUP.md) قرار دارد.
 
-## Status
+MCP ابزار توسعه/مدیریت زیرساخت است و به‌تنهایی اتصال runtime بازی به Arvan Edge، DBaaS یا AIaaS را فعال نمی‌کند. کلید Machine User را فقط در secret manager محیط اجرا نگه دارید؛ آن را در مخزن، کد فرانت‌اند یا گفتگو قرار ندهید.
 
-This repository contains the Space Hopper game project. Backend security, persistent sessions, replay validation, rate limiting, and production database integration require deployment-specific configuration before public competition use.
+## محدودیت‌های امنیتی
+
+این نسخه MVP و نمونه اجرایی است، نه سامانه ضدتقلب production. امتیاز از کلاینت دریافت می‌شود و اعتبارسنجی فقط حدود پایه را کنترل می‌کند. برای مسابقه باید رخدادهای بازی/replay در سرور بازاعتبارسنجی شوند، sessionها پایدار و تک‌مصرف اتمیک شوند، rate limit و CORS allowlist اضافه شود و JSON محلی با دیتابیس پایدار جایگزین شود. در حال حاضر اتصال واقعی به Arvan Edge، DBaaS یا AIaaS انجام نشده است. اطلاعات شخصی بازیکن دریافت نمی‌شود.
